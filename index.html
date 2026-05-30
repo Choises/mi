@@ -1,6 +1,6 @@
 <html lang="EL"><head>
 <meta charset="UTF-8">
-<title>Divina</title>
+<title>𝕸𝖚𝖘ἱ𝖈💕𝕮𝖍𝖔ἱ𝖈𝖊𝖘</title>
 <style>
 body{
   margin:0;
@@ -10,6 +10,10 @@ body{
   align-items:center;
   height:100vh;
   overflow:hidden;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
 }
 .container{
   position:relative;
@@ -55,6 +59,8 @@ body{
   height:100%;
   object-fit:cover;
   border-radius:16px;
+  pointer-events: none;
+  -webkit-user-drag: none;
 }
 
 /* =====  ===== */
@@ -106,6 +112,8 @@ body{
   width:100%;
   display:block;
   border-radius:12px;
+  pointer-events: none;
+  -webkit-user-drag: none;
 }
 
 /* =====  ===== */
@@ -146,42 +154,76 @@ body{
 
   <!--  -->
   <div class="video-wrapper left">
-    <video class="side-video" autoplay="" loop="" muted="" playsinline="">
-      <source src="https://choises.github.io/hs/ne.mp4">
-    </video>
+    <video class="side-video" id="crypto-vid1" autoplay="" loop="" muted="" playsinline=""></video>
     <div class="video-text">MUSIC CHOICES</div>
   </div>
 
   <!--  -->
   <div class="video-wrapper right">
-    <video class="side-video" autoplay="" loop="" muted="" playsinline="">
-      <source src="https://choises.github.io/hs/ne.mp4">
-    </video>
+    <video class="side-video" id="crypto-vid2" autoplay="" loop="" muted="" playsinline=""></video>
     <div class="video-text">ALL IS CHOICES</div>
   </div>
 
   <!--  -->
   <div class="center-area">
     <div class="center-box">
-      <img src="https://xatimg.com/image/wN0GwHPQejWO.png" alt="center">
+      <img id="crypto-img" alt="center">
       <div class="center-title">CHOICES</div>
     </div>
   </div>
+
+<!--  -->
 <script>
-  function disableselect(e){
-     return false
-  }
+  (function(){
+    var message = "𝕸𝖚𝖘ἱ𝖈💕𝕮𝖍𝖔ἱ𝖈ὲ𝖘";
 
-  function reEnable(){
-     return true
-  }
+    //  Drag
+    document.oncontextmenu = function() { alert(message); return false; };
+    document.addEventListener('dragstart', e => e.preventDefault());
+    
+    //  (F12, Ctrl+Shift+I, Ctrl+U, κλπ)
+    document.addEventListener('keydown', function(e) {
+        if (e.keyCode === 123) { e.preventDefault(); return false; }
+        if (e.ctrlKey && (e.shiftKey && (e.keyCode === 73 || e.keyCode === 74) || e.keyCode === 85 || e.keyCode === 83 || e.keyCode === 65 || e.keyCode === 67 || e.keyCode === 88)) {
+            e.preventDefault();
+            return false;
+        }
+    });
 
-//if IE4+
-   document.oncontextmenu=new Function ("return false")
-//if NS6
-  if (window.sidebar){
-     document.onmousedown=disableselect
-     document.onclick=reEnable
-}
- </script>
+    // Anti-Debugging Loop ( DevTools)
+    setInterval(function() {
+        const start = new Date();
+        debugger;
+        const end = new Date();
+        if (end - start > 100) {
+            while (true) { console.log("Security Breach"); }
+        }
+    }, 500);
+
+    // 
+    function loadMedia() {
+        // 
+        const encVideo = "aHR0cHM6Ly9jaG9pc2VzLmdpdGh1Yi5pby9ocy9uZS5tcDQ="; 
+        const encImage = "aHR0cHM6Ly94YXRpbWcuY29tL2ltYWdlL3dOMEd3SFBRZWpXTy5wbmc=";
+
+        const decVideo = atob(encVideo);
+        const decImage = atob(encImage);
+
+        const vid1 = document.getElementById('crypto-vid1');
+        const vid2 = document.getElementById('crypto-vid2');
+        const img = document.getElementById('crypto-img');
+
+        if(vid1) vid1.src = decVideo;
+        if(vid2) vid2.src = decVideo;
+        if(img) img.src = decImage;
+    }
+
+    // Εκτέλεση μόλις είναι έτοιμο το DOM
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", loadMedia);
+    } else {
+        loadMedia();
+    }
+  })();
+</script>
 </div></body></html>
