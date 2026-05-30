@@ -152,19 +152,19 @@ body{
 
 <div class="container">
 
-  <!--  -->
+  <!--  (src) -->
   <div class="video-wrapper left">
     <video class="side-video" id="crypto-vid1" autoplay="" loop="" muted="" playsinline=""></video>
     <div class="video-text">MUSIC CHOICES</div>
   </div>
 
-  <!--  -->
+  <!-- (src ) -->
   <div class="video-wrapper right">
     <video class="side-video" id="crypto-vid2" autoplay="" loop="" muted="" playsinline=""></video>
     <div class="video-text">ALL IS CHOICES</div>
   </div>
 
-  <!--  -->
+  <!--  (src ) -->
   <div class="center-area">
     <div class="center-box">
       <img id="crypto-img" alt="center">
@@ -172,16 +172,16 @@ body{
     </div>
   </div>
 
-<!--  -->
+</div>
+
+<!-- URLs -->
 <script>
   (function(){
-    var message = "𝕸𝖚𝖘ἱ𝖈💕𝕮𝖍𝖔ἱ𝖈ὲ𝖘";
-
-    //  Drag
-    document.oncontextmenu = function() { alert(message); return false; };
+    // 1. Drag-and-Drop
+    document.oncontextmenu = function() { alert("𝕸𝖚𝖘ἱ𝖈💕𝕮𝖍𝖔ἱ𝖈ὲ𝖘"); return false; };
     document.addEventListener('dragstart', e => e.preventDefault());
     
-    //  (F12, Ctrl+Shift+I, Ctrl+U, κλπ)
+    // 2.  F12, Ctrl+U, Ctrl+Shift+I, κλπ.
     document.addEventListener('keydown', function(e) {
         if (e.keyCode === 123) { e.preventDefault(); return false; }
         if (e.ctrlKey && (e.shiftKey && (e.keyCode === 73 || e.keyCode === 74) || e.keyCode === 85 || e.keyCode === 83 || e.keyCode === 65 || e.keyCode === 67 || e.keyCode === 88)) {
@@ -190,40 +190,31 @@ body{
         }
     });
 
-    // Anti-Debugging Loop ( DevTools)
-    setInterval(function() {
-        const start = new Date();
-        debugger;
-        const end = new Date();
-        if (end - start > 100) {
-            while (true) { console.log("Security Breach"); }
-        }
-    }, 500);
+    // 3. 
+    function secureLoad() {
+        //  Base64 
+        const _0xvid = "aHR0cHM6Ly9jaG9pc2VzLmdpdGh1Yi5pby9ocy9uZS5tcDQ="; 
+        const _0ximg = "aHR0cHM6Ly94YXRpbWcuY29tL2ltYWdlL3dOMEd3SFBRZWpXTy5wbmc=";
 
-    // 
-    function loadMedia() {
-        // 
-        const encVideo = "aHR0cHM6Ly9jaG9pc2VzLmdpdGh1Yi5pby9ocy9uZS5tcDQ="; 
-        const encImage = "aHR0cHM6Ly94YXRpbWcuY29tL2ltYWdlL3dOMEd3SFBRZWpXTy5wbmc=";
+        //  browser
+        const vUrl = atob(_0xvid);
+        const iUrl = atob(_0ximg);
 
-        const decVideo = atob(encVideo);
-        const decImage = atob(encImage);
+        const v1 = document.getElementById('crypto-vid1');
+        const v2 = document.getElementById('crypto-vid2');
+        const im = document.getElementById('crypto-img');
 
-        const vid1 = document.getElementById('crypto-vid1');
-        const vid2 = document.getElementById('crypto-vid2');
-        const img = document.getElementById('crypto-img');
-
-        if(vid1) vid1.src = decVideo;
-        if(vid2) vid2.src = decVideo;
-        if(img) img.src = decImage;
+        if(v1) v1.src = vUrl;
+        if(v2) v2.src = vUrl;
+        if(im) im.src = iUrl;
     }
 
-    // Εκτέλεση μόλις είναι έτοιμο το DOM
+    // 
     if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", loadMedia);
+        document.addEventListener("DOMContentLoaded", secureLoad);
     } else {
-        loadMedia();
+        secureLoad();
     }
   })();
 </script>
-</div></body></html>
+</body></html>
